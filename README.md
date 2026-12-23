@@ -19,10 +19,17 @@ Grab the latest prebuilt installer from the
 |---|---|
 | `Notepad++-8.9.0-macos-arm64.dmg` | macOS 14+, Apple Silicon (arm64) |
 
-Open the DMG, drag **Notepad++** into **Applications**, and launch it from there.
-Because the build is ad-hoc signed (not notarized), macOS may ask you to allow it on first
-launch: open **System Settings → Privacy & Security → Open Anyway**, or run
-`xattr -dr com.apple.quarantine /Applications/Notepad++.app`.
+Open the DMG and double-click **Install Notepad++.command** — it copies Notepad++ into
+**Applications**, removes the macOS quarantine flag and launches the app.
+
+If you prefer a manual install: drag **Notepad++** into **Applications**, then run
+`xattr -dr com.apple.quarantine /Applications/Notepad++.app` in Terminal.
+
+> **Why does macOS say "Notepad++ is damaged and can't be opened"?**
+> Browsers attach a quarantine flag to downloaded files. This build is ad-hoc signed
+> (not yet notarized with an Apple Developer ID), so Gatekeeper reports "damaged" until the
+> quarantine flag is cleared. Do **not** move it to the Bin — use `Install Notepad++.command`
+> or the `xattr` command above. Downloading via `curl` in Terminal also avoids the flag.
 
 ---
 

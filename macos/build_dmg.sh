@@ -31,21 +31,68 @@ ditto "$APP" "$STAGING/Notepad++.app"
 rm -rf "$STAGING/Notepad++.app/Contents/MacOS/"*.dSYM
 ln -s /Applications "$STAGING/Applications"
 
+cat > "$STAGING/Install Notepad++.command" <<'SCRIPT'
+#!/bin/bash
+# One-step installer for Notepad++ for macOS.
+# Copies Notepad++.app to /Applications, removes the macOS quarantine flag
+# (required for ad-hoc signed builds downloaded from a browser) and opens it.
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+SRC="$DIR/Notepad++.app"
+DEST="${NPP_DEST:-/Applications/Notepad++.app}"
+if [[ ! -d "$SRC" ]]; then
+    echo "Notepad++.app not found next to this script."
+    read -r -p "Press Return to close..." _
+    exit 1
+fi
+if pgrep -f "$DEST/Contents/MacOS/Notepad++" >/dev/null 2>&1; then
+    osascript -e 'tell application "Notepad++" to quit' >/dev/null 2>&1 || true
+    sleep 1
+fi
+rm -rf "$DEST"
+ditto "$SRC" "$DEST"
+xattr -dr com.apple.quarantine "$DEST" 2>/dev/null || true
+xattr -dr com.apple.quarantine "$DEST/Contents" 2>/dev/null || true
+echo "Installed Notepad++ to $DEST"
+open "$DEST"
+read -r -p "Notepad++ was installed and launched. Press Return to close this window..." _
+SCRIPT
+chmod +x "$STAGING/Install Notepad++.command"
+
 cat > "$STAGING/Install.txt" <<'TXT'
 Notepad++ for macOS
 ====================
 
-1. Drag "Notepad++" into the Applications folder.
-2. Open Notepad++ from Applications.
+RECOMMENDED (fixes the "is damaged and can't be opened" message)
+----------------------------------------------------------------
+1. Double-click "Install Notepad++.command" in this DMG.
+   It copies Notepad++ into /Applications, removes the macOS quarantine
+   flag and launches the app. Original data/files are not touched.
 
-On first launch macOS may warn that the app was downloaded from the
-internet because this build is ad-hoc signed and not notarized.
-Open System Settings > Privacy & Security and click "Open Anyway",
-or run:  xattr -dr com.apple.quarantine /Applications/Notepad++.app
+   If double-clicking does not work, open Terminal, type "bash " (with a
+   space), drag "Install Notepad++.command" into the Terminal window and
+   press Return.
+
+MANUAL INSTALL
+--------------
+1. Drag "Notepad++" into the Applications folder.
+2. Open Terminal and run (this removes the browser quarantine flag):
+       xattr -dr com.apple.quarantine /Applications/Notepad++.app
+3. Open Notepad++ from Applications.
+
+WHY DOES MACOS SAY "DAMAGED"?
+-----------------------------
+Browsers add a quarantine flag to downloaded files. This build is
+ad-hoc signed (not yet notarized with an Apple Developer ID), so when
+the flag is present macOS shows "Notepad++ is damaged and can't be
+opened. You should move it to the Bin." The app itself is fine -- the
+steps above remove the quarantine flag. Do NOT move it to the Bin.
+
+Alternatively, download the DMG with curl in Terminal (no quarantine):
+    curl -LO https://github.com/synetalsolutions/notepad-plus-plus-macos/releases/latest/download/Notepad++-8.9.0-macos-arm64.dmg
 
 Requirements: macOS 14.0 or later, Apple Silicon (arm64).
-
-Self-test:  /Applications/Notepad++.app/Contents/MacOS/Notepad++ --self-test
+Self-test:   /Applications/Notepad++.app/Contents/MacOS/Notepad++ --self-test
 
 Notepad++ is free software licensed under the GNU GPL v3.
 TXT
