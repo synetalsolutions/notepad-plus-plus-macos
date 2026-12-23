@@ -47,6 +47,9 @@ swiftc -swift-version 5 -target "${ARCH}-apple-macos${MINVER}" -sdk "$SDK" -O -g
     "$BUILD/lib/libscintilla.a" "$BUILD/lib/liblexilla.a" \
     -o "$APP/Contents/MacOS/Notepad++"
 
+# swiftc -g emits a .dSYM next to the binary; never ship it inside the app bundle.
+rm -rf "$APP/Contents/MacOS/"*.dSYM
+
 echo "Copying resources..."
 if [[ -n "${MAS_BUILD:-}" ]]; then
     cp "$MAC/MAS/Info.plist" "$APP/Contents/Info.plist"

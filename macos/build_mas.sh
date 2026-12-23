@@ -27,6 +27,7 @@ MAS_BUILD=1 ARCH="$ARCH" "$MAC/build_swiftui_app.sh"
 
 echo "Embedding provisioning profile..."
 cp "$PROFILE" "$APP/Contents/embedded.provisionprofile"
+rm -rf "$APP/Contents/MacOS/"*.dSYM "$APP/Contents/Resources/"*.dSYM
 
 echo "Signing nested code and app with: $IDENTITY"
 for dylib in "$APP"/Contents/PlugIns/*.dylib; do
