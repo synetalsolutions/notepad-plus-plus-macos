@@ -36,7 +36,9 @@ done
 
 echo "Compiling SwiftUI sources..."
 SDK="$(xcrun --sdk macosx --show-sdk-path)"
-swiftc -swift-version 5 -target "${ARCH}-apple-macos${MINVER}" -sdk "$SDK" -O -g -module-name NotepadPlus \
+SWIFT_EXTRA=()
+if [[ -n "${MAS_BUILD:-}" ]]; then SWIFT_EXTRA=(-D MAS_BUILD); fi
+swiftc -swift-version 5 -target "${ARCH}-apple-macos${MINVER}" -sdk "$SDK" -O -g -module-name NotepadPlus "${SWIFT_EXTRA[@]}" \
     -import-objc-header "$MAC/swiftui/NotepadBridge.h" \
     -I"$MAC/src" -I"$MAC/sdk" -I"$ROOT/scintilla/include" \
     -framework SwiftUI -framework AppKit -framework Cocoa -framework CryptoKit \
@@ -46,7 +48,11 @@ swiftc -swift-version 5 -target "${ARCH}-apple-macos${MINVER}" -sdk "$SDK" -O -g
     -o "$APP/Contents/MacOS/Notepad++"
 
 echo "Copying resources..."
-cp "$MAC/swiftui/Info.plist" "$APP/Contents/Info.plist"
+if [[ -n "${MAS_BUILD:-}" ]]; then
+    cp "$MAC/MAS/Info.plist" "$APP/Contents/Info.plist"
+else
+    cp "$MAC/swiftui/Info.plist" "$APP/Contents/Info.plist"
+fi
 cp "$ROOT/PowerEditor/src/langs.model.xml" "$APP/Contents/Resources/"
 cp "$ROOT/PowerEditor/src/stylers.model.xml" "$APP/Contents/Resources/"
 cp "$ROOT"/PowerEditor/installer/themes/*.xml "$APP/Contents/Resources/themes/" 2>/dev/null || true
@@ -64,5 +70,7 @@ echo "Building native plugins..."
 clang -arch "$ARCH" -mmacosx-version-min="$MINVER" -dynamiclib -O2 -I"$MAC/sdk" \
     -o "$APP/Contents/PlugIns/WordCountPlugin.dylib" "$MAC/plugins-src/WordCountPlugin.c"
 
-codesign --force --deep --sign - "$APP" >/dev/null 2>&1 || true
+if [[ -z "${MAS_BUILD:-}" ]]; then
+    codesign --force --deep --sign - "$APP" >/dev/null 2>&1 || true
+fi
 echo "Built: $APP"

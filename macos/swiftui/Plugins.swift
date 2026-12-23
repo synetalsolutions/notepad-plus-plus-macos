@@ -154,7 +154,9 @@ extension AppModel {
         if let builtIn = Bundle.main.builtInPlugInsURL {
             dirs.append(builtIn)
         }
+#if !MAS_BUILD
         dirs.append(AppPaths.userPluginsDirectory)
+#endif
         for dir in dirs {
             guard let files = try? FileManager.default.contentsOfDirectory(
                 at: dir, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) else { continue }
@@ -221,7 +223,15 @@ extension AppModel {
     }
 
     func openPluginsFolderAction() {
+#if MAS_BUILD
+        if let builtIn = Bundle.main.builtInPlugInsURL {
+            NSWorkspace.shared.open(builtIn)
+        } else {
+            showMessage("Plugins folder is inside the app bundle")
+        }
+#else
         NSWorkspace.shared.open(AppPaths.userPluginsDirectory)
+#endif
     }
 
     func pluginInfoAction() {

@@ -118,6 +118,10 @@ final class AppModel: NSObject, ObservableObject {
     }
 
     func loadStartupFiles(commandLineArgs: [String]) {
+#if MAS_BUILD
+        // App Sandbox only grants access to files opened via LaunchServices / Open panels.
+        return
+#else
         var paths: [String] = []
         for arg in commandLineArgs {
             if arg.hasPrefix("-") { continue }
@@ -130,6 +134,7 @@ final class AppModel: NSObject, ObservableObject {
         for path in paths {
             _ = openPath(path)
         }
+#endif
     }
 
     func focusCurrentEditor() {

@@ -31,6 +31,10 @@ extension AppModel {
     // MARK: - File extras
 
     func openTerminalAtCurrentDirectory() {
+#if MAS_BUILD
+        showMessage("Opening Terminal is not available in the App Store version")
+        return
+#else
         let dir: String
         if let path = currentDocument?.filePath, !path.isEmpty {
             dir = URL(fileURLWithPath: path).deletingLastPathComponent().path
@@ -41,6 +45,7 @@ extension AppModel {
         task.executableURL = URL(fileURLWithPath: "/usr/bin/open")
         task.arguments = ["-a", "Terminal", dir]
         try? task.run()
+#endif
     }
 
     func openFolderAsWorkspace() {
@@ -1129,6 +1134,9 @@ extension AppModel {
     // MARK: - Settings extras
 
     func importPluginAction() {
+#if MAS_BUILD
+        showMessage("External plugins are not available in the App Store version")
+#else
         let panel = NSOpenPanel()
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
@@ -1148,6 +1156,7 @@ extension AppModel {
             pluginGroups = []
             loadPluginsIfNeeded()
         }
+#endif
     }
 
     func importThemeAction() {

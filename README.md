@@ -140,7 +140,14 @@ Output: `macos/build/Notepad++.app`
 make dmg            # builds app + macos/build/Notepad++-<version>-macos-<arch>.dmg (+ .sha256)
 ```
 
-The DMG contains `Notepad++.app`, an `Applications` symlink and `Install.txt`.
+The DMG contains `Notepad++.app`, an `Applications` symlink, `Install Notepad++.command` and
+`Install.txt`.
+
+### Mac App Store build (optional)
+
+A sandboxed Mac App Store variant can be built with `make mas` / `./macos/build_mas.sh`; see
+[macos/MAS/README.md](macos/MAS/README.md) for required certificates, provisioning profile and
+upload steps.
 
 ### Run
 

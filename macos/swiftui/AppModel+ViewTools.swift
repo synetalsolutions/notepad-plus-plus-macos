@@ -155,6 +155,10 @@ extension AppModel {
     }
 
     func runCommandAction() {
+#if MAS_BUILD
+        showMessage("Run command is not available in the App Store version")
+        return
+#else
         let defaults = UserDefaults.standard
         let alert = NSAlert()
         alert.messageText = "Run"
@@ -220,6 +224,7 @@ extension AppModel {
         result.accessoryView = scroll
         result.runModal()
         showMessage("Command finished with exit status \(status)")
+#endif
     }
 
     // MARK: About / help
