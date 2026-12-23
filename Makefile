@@ -1,4 +1,4 @@
-.PHONY: build libs test run clean regenerate
+.PHONY: build libs dmg test run clean regenerate
 
 APP := macos/build/Notepad++.app
 
@@ -7,6 +7,9 @@ build:
 
 libs:
 	./macos/build_libs.sh
+
+dmg:
+	./macos/build_dmg.sh
 
 test: build
 	./$(APP)/Contents/MacOS/Notepad++ --self-test

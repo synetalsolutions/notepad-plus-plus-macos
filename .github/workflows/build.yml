@@ -31,9 +31,14 @@ jobs:
           perl -e 'alarm 90; exec @ARGV' ./macos/build/Notepad++.app/Contents/MacOS/Notepad++ --self-test 2>/dev/null | tee selftest.log
           grep -q "SELF-TEST FAILURES: 0" selftest.log
 
-      - name: Upload app bundle
+      - name: Build DMG
+        run: SKIP_BUILD=1 ./macos/build_dmg.sh
+
+      - name: Upload DMG
         uses: actions/upload-artifact@v4
         with:
-          name: NotepadPlusPlus-macOS-arm64
-          path: macos/build/Notepad++.app
+          name: NotepadPlusPlus-macOS-arm64-dmg
+          path: |
+            macos/build/*.dmg
+            macos/build/*.dmg.sha256
           if-no-files-found: error

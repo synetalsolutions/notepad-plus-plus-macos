@@ -10,6 +10,20 @@ emulation layer.
 
 ![Notepad++ for macOS running the classic notepad4ever.cpp sample](docs/screenshot.png)
 
+## Download
+
+Grab the latest prebuilt installer from the
+[**Releases page**](https://github.com/synetalsolutions/notepad-plus-plus-macos/releases/latest):
+
+| File | Platform |
+|---|---|
+| `Notepad++-8.9.0-macos-arm64.dmg` | macOS 14+, Apple Silicon (arm64) |
+
+Open the DMG, drag **Notepad++** into **Applications**, and launch it from there.
+Because the build is ad-hoc signed (not notarized), macOS may ask you to allow it on first
+launch: open **System Settings → Privacy & Security → Open Anyway**, or run
+`xattr -dr com.apple.quarantine /Applications/Notepad++.app`.
+
 ---
 
 ## Features
@@ -19,8 +33,8 @@ emulation layer.
 - Notepad++ replica chrome built from upstream definitions:
   - **Full menu tree** generated from `PowerEditor/src/Notepad_plus.rc` (File, Edit, Search, View,
     Encoding, Language, Settings, Tools, Macro, Run, Plugins, Window, ? — 400+ nodes)
-  - **Toolbar** with upstream button order and light/dark regular/disabled icon sets extracted
-    from `PowerEditor/src/icons`
+  - **Toolbar** with upstream button order and the native macOS **Mac Editor Icons** template
+    icon set (tinted automatically for light/dark and enabled/disabled states)
   - **Tab bar** with active top indicator, modified/read-only icons, close buttons, right-click
     menu (close variants, copy path, tab colors 1–5)
   - **Status bar** using Notepad++'s exact part format: `length: … lines: …`,
@@ -113,6 +127,14 @@ The build:
 
 Output: `macos/build/Notepad++.app`
 
+### Create a DMG installer
+
+```bash
+make dmg            # builds app + macos/build/Notepad++-<version>-macos-<arch>.dmg (+ .sha256)
+```
+
+The DMG contains `Notepad++.app`, an `Applications` symlink and `Install.txt`.
+
 ### Run
 
 ```bash
@@ -172,9 +194,12 @@ make clean     # removes macos/build
 │   ├── sdk/NppMacPluginAPI.h     # plugin SDK header
 │   ├── plugins-src/WordCountPlugin.c
 │   ├── compat/windows.h          # tiny shim so LexUser.cxx compiles on Clang
-│   ├── tools/gen_ui_assets.py    # regenerates icons, app icon, MenuSpec/ToolbarSpec
-│   ├── Resources/                # generated icons + app icon
-│   └── build_*.sh, build_app.sh  # build pipeline
+│   ├── tools/gen_ui_assets.py    # regenerates icons, MenuSpec/ToolbarSpec
+│   ├── Resources/
+│   │   ├── AppIcon.icns          # Mac Editor Icons app icon
+│   │   ├── DocumentIcons/*.icns  # per-file-type document icons
+│   │   └── Icons/                # upstream toolbar/tab icons + Template/ (Mac Editor Icons)
+│   └── build_*.sh, build_dmg.sh  # build & DMG packaging pipeline
 ├── scintilla/                    # vendored upstream Scintilla (Cocoa backend) — GPLv3
 ├── lexilla/                      # vendored upstream Lexilla lexers — GPLv3
 ├── PowerEditor/                  # selected upstream Notepad++ resources:
@@ -239,6 +264,7 @@ Scintilla (Cocoa) + Lexilla static libraries
 Notepad++ is © Don HO and contributors, licensed under **GNU GPL v3**.
 Scintilla and Lexilla are © Neil Hodgson and contributors, licensed under a permissive
 license compatible with GPLv3 (see upstream `scintilla/License.txt`, `lexilla/License.txt`).
+App, document and template toolbar icons come from the **Mac Editor Icons** pack.
 
 This macOS port keeps upstream license notices and is distributed under **GNU GPL v3**.
 See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

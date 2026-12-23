@@ -30,6 +30,13 @@ resources. All upstream copyrights and licenses are retained.
 - License: Historical Permission Notice and Disclaimer (see `lexilla/License.txt`)
 - Vendored directory: `lexilla/` (unmodified)
 
+### Mac Editor Icons (icon pack)
+- Contents used: App icon (`1 App Icon/AppIcon.icns`), document icons
+  (`2 Document Icons/icns/*.icns`), and template toolbar icons
+  (`3 Toolbar Icons/png-template/*.png`) supplied as `Mac-Editor-Icons.zip`.
+- Stored in `macos/Resources/AppIcon.icns`, `macos/Resources/DocumentIcons/` and
+  `macos/Resources/Icons/Template/`.
+
 ## macOS port
 
 The contents of `macos/`, `docs/`, `samples/`, root build/docs files and repository metadata are

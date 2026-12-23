@@ -56,6 +56,9 @@ cp -R "$ROOT"/PowerEditor/installer/functionList/* "$APP/Contents/Resources/func
 rm -rf "$APP/Contents/Resources/Icons"
 cp -R "$MAC/Resources/Icons" "$APP/Contents/Resources/Icons"
 [[ -f "$MAC/Resources/AppIcon.icns" ]] && cp "$MAC/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+if [[ -d "$MAC/Resources/DocumentIcons" ]]; then
+    cp "$MAC/Resources/DocumentIcons/"*.icns "$APP/Contents/Resources/"
+fi
 
 echo "Building native plugins..."
 clang -arch "$ARCH" -mmacosx-version-min="$MINVER" -dynamiclib -O2 -I"$MAC/sdk" \

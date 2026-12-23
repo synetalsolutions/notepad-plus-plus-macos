@@ -119,8 +119,9 @@ for theme in ("dark", "light"):
             side = max(im.size)
             c = Image.new("RGBA", (side, side), (0, 0, 0, 0)); c.alpha_composite(im, ((side-im.size[0])//2, (side-im.size[1])//2)); im = c
         im.resize((128, 128), Image.Resampling.LANCZOS).save(os.path.join(ICONS_OUT, f"chameleon_{theme}_128.png"))
-        # App iconset from dark chameleon
-        if theme == "dark":
+        # App iconset from dark chameleon (only when no custom AppIcon.icns is checked in;
+        # the repository ships the Mac Editor Icons AppIcon.icns).
+        if theme == "dark" and not os.path.exists(os.path.join(MAC, "Resources", "AppIcon.icns")):
             iconset = os.path.join(MAC, "Resources", "AppIcon.iconset")
             shutil.rmtree(iconset, ignore_errors=True)
             os.makedirs(iconset)

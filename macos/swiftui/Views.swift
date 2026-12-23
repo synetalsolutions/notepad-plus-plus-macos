@@ -266,6 +266,25 @@ enum AppIconLoader {
         cache[name] = image
         return image
     }
+
+    /// Loads a Mac Editor Icons template image (base + @2x) from Resources/Icons/Template.
+    static func templateImage(named name: String) -> NSImage? {
+        let key = "template:" + name
+        if let cached = cache[key] { return cached }
+        guard let baseURL = Bundle.main.resourceURL?
+            .appendingPathComponent("Icons", isDirectory: true)
+            .appendingPathComponent("Template", isDirectory: true)
+            .appendingPathComponent(name + "Template.png") else { return nil }
+        guard let image = NSImage(contentsOf: baseURL) else { return nil }
+        let retinaURL = baseURL.deletingLastPathComponent().appendingPathComponent(name + "Template@2x.png")
+        if let data = try? Data(contentsOf: retinaURL), let rep = NSBitmapImageRep(data: data) {
+            rep.size = image.size
+            image.addRepresentation(rep)
+        }
+        image.isTemplate = true
+        cache[key] = image
+        return image
+    }
 }
 
 struct ToolbarView: View {
@@ -310,14 +329,24 @@ struct ToolbarButtonView: View {
     var body: some View {
         let theme = model.theme
         let enabled = model.isCommandEnabled(cmd)
+        let templateName = ToolbarTemplates.map[cmd]
         let iconName = theme.isDark
             ? (enabled ? dark : darkDis)
             : (enabled ? light : lightDis)
+        let tint: Color = enabled ? theme.text : theme.disabledText
         Button {
             model.perform(cmd)
         } label: {
             Group {
-                if let icon = AppIconLoader.image(named: iconName) {
+                if let templateName = templateName,
+                   let icon = AppIconLoader.templateImage(named: templateName) {
+                    Image(nsImage: icon)
+                        .renderingMode(.template)
+                        .resizable()
+                        .interpolation(.high)
+                        .foregroundStyle(tint)
+                        .frame(width: 22, height: 22)
+                } else if let icon = AppIconLoader.image(named: iconName) {
                     Image(nsImage: icon)
                         .resizable()
                         .interpolation(.high)
