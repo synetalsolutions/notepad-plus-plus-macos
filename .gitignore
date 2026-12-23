@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build outputs
+macos/build/
+build/
+DerivedData/
+*.dSYM/
+*.o
+*.a
+*.dylib
+*.so
+*.dSYM
+
+# Xcode
+*.xcodeproj/xcuserdata/
+xcuserdata/
+*.xcuserstate
+
+# Editors / tooling
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+selftest.log
