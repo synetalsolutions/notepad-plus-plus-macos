@@ -385,7 +385,7 @@ func runSelfTest(_ model: AppModel) -> Int32 {
     model.perform("IDM_SEARCH_MARKALLEXT1")
     model.perform("IDM_SEARCH_CLEARALLMARKS")
     model.perform("IDM_EDIT_TRIM_BOTH")
-    check("window title format", model.windowTitle.hasSuffix(" - Notepad++"))
+    check("window title format", model.windowTitle.hasSuffix(" - \(model.appDisplayName)"))
 
     // 19. List menus for manual verification.
     if let mainMenu = NSApp.mainMenu {

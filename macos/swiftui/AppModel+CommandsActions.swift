@@ -1214,7 +1214,7 @@ extension AppModel {
 
     func showDebugInfoAction() {
         let info = """
-        Notepad++ for macOS (SwiftUI)
+        \(appDisplayName) for macOS (SwiftUI)
         Version: \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?")
         Bundle: \(Bundle.main.bundlePath)
         Languages: \(cfg.languages.count)

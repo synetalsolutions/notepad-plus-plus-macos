@@ -4,7 +4,13 @@ set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MAC="$ROOT/macos"
 BUILD="$MAC/build"
-APP="$BUILD/Notepad++.app"
+if [[ -n "${MAS_BUILD:-}" ]]; then
+    APP="$BUILD/Notepad Plus Plus.app"
+    EXE="Notepad Plus Plus"
+else
+    APP="$BUILD/Notepad++.app"
+    EXE="Notepad++"
+fi
 OBJ="$BUILD/obj/swiftui"
 ARCH="${ARCH:-arm64}"
 MINVER="14.0"
@@ -45,7 +51,7 @@ swiftc -swift-version 5 -target "${ARCH}-apple-macos${MINVER}" -sdk "$SDK" -O -g
     -framework CoreText -framework QuartzCore -framework CoreFoundation -lc++ \
     "$MAC"/swiftui/*.swift "$OBJ"/support/*.o \
     "$BUILD/lib/libscintilla.a" "$BUILD/lib/liblexilla.a" \
-    -o "$APP/Contents/MacOS/Notepad++"
+    -o "$APP/Contents/MacOS/$EXE"
 
 # swiftc -g emits a .dSYM next to the binary; never ship it inside the app bundle.
 rm -rf "$APP/Contents/MacOS/"*.dSYM

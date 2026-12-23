@@ -2,7 +2,7 @@
 
 This directory contains the sandboxed **Mac App Store** variant of Notepad++ for macOS.
 
-- `Info.plist` — bundle id `com.synetal.notepadplusplus`, display name `Notepad++`,
+- `Info.plist` — bundle id `com.synetal.notepadplusplus`, display name `Notepad Plus Plus`,
   version `8.9.0`, `ITSAppUsesNonExemptEncryption = false`, document types and icons.
 - `Notepad++.entitlements` — App Sandbox, user-selected file access, security-scoped
   bookmarks, printing, and the application-identifier/team-identifier/keychain groups from
@@ -25,8 +25,8 @@ MAS_INSTALLER_IDENTITY="3rd Party Mac Developer Installer: Synetal Solutions Pri
 
 Output:
 
-- `macos/build/Notepad++.app` (sandboxed, signed with Apple Distribution, profile embedded)
-- `macos/build/Notepad++-8.9.0-macos-arm64-appstore.pkg` (signed installer package for upload)
+- `macos/build/Notepad Plus Plus.app` (sandboxed, signed with Apple Distribution, profile embedded)
+- `macos/build/NotepadPlusPlus-8.9.0-macos-arm64-appstore.pkg` (signed installer package for upload)
 
 The build runs the Swift compiler with `-D MAS_BUILD`. In this mode the app:
 
@@ -46,10 +46,10 @@ Connect web UI; the App Store Connect API key used in this repo cannot create ap
 Developer ID certificates (those require specific roles).
 
 ```bash
-xcrun altool --validate-app -f macos/build/Notepad++-8.9.0-macos-arm64-appstore.pkg \
+xcrun altool --validate-app -f macos/build/NotepadPlusPlus-8.9.0-macos-arm64-appstore.pkg \
   -t macos --api-key ZA55MVQUY6 --api-issuer "$(cat ~/.appstoreconnect/issuer.txt)"
 
-xcrun altool --upload-app -f macos/build/Notepad++-8.9.0-macos-arm64-appstore.pkg \
+xcrun altool --upload-app -f macos/build/NotepadPlusPlus-8.9.0-macos-arm64-appstore.pkg \
   -t macos --api-key ZA55MVQUY6 --api-issuer "$(cat ~/.appstoreconnect/issuer.txt)"
 ```
 
@@ -60,6 +60,7 @@ screenshots, privacy policy and App Review contact details, and submit for revie
 
 | Resource | Value |
 |---|---|
+| App Store name | `Notepad Plus Plus` |
 | Bundle ID | `com.synetal.notepadplusplus` (`M5ZQPH8WKC`, team `N26U5YVW9L`) |
 | Provisioning profile | `Notepad++ macOS App Store` (`755QD9DZ44`, `MAC_APP_STORE`, ACTIVE) |
 | Distribution certificate | `Apple Distribution: Synetal Solutions Private Limited (N26U5YVW9L)` |

@@ -8,13 +8,13 @@ set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MAC="$ROOT/macos"
 BUILD="$MAC/build"
-APP="$BUILD/Notepad++.app"
+APP="$BUILD/Notepad Plus Plus.app"
 ARCH="${ARCH:-arm64}"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$MAC/MAS/Info.plist")"
 IDENTITY="${MAS_SIGN_IDENTITY:-Apple Distribution: Synetal Solutions Private Limited (N26U5YVW9L)}"
 INSTALLER_IDENTITY="${MAS_INSTALLER_IDENTITY:-3rd Party Mac Developer Installer: Synetal Solutions Private Limited (N26U5YVW9L)}"
 PROFILE="${MAS_PROFILE:-$BUILD/MAS/NotepadPlusPlus.provisionprofile}"
-PKG="$BUILD/Notepad++-${VERSION}-macos-${ARCH}-appstore.pkg"
+PKG="$BUILD/NotepadPlusPlus-${VERSION}-macos-${ARCH}-appstore.pkg"
 
 if [[ ! -f "$PROFILE" ]]; then
     echo "Missing Mac App Store provisioning profile: $PROFILE" >&2

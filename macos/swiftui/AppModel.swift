@@ -49,6 +49,13 @@ final class AppModel: NSObject, ObservableObject {
 
     var cfg: NppConfig { NppConfig.shared() }
 
+    /// User-visible app name (App Store build is "Notepad Plus Plus", direct build is "Notepad++").
+    var appDisplayName: String {
+        (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
+            ?? (Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String)
+            ?? "Notepad++"
+    }
+
     private override init() {
         super.init()
         loadPluginsIfNeeded()
@@ -70,7 +77,7 @@ final class AppModel: NSObject, ObservableObject {
 
     /// Mirrors Notepad_plus::setTitle(): "*<full path> - Notepad++".
     var windowTitle: String {
-        guard let doc = currentDocument else { return "Notepad++" }
+        guard let doc = currentDocument else { return appDisplayName }
         let short = UserDefaults.standard.bool(forKey: "ShortTitlebar")
         let name: String
         if short {
@@ -81,7 +88,7 @@ final class AppModel: NSObject, ObservableObject {
             name = doc.displayTitle()
         }
         let prefix = doc.isModified ? "*" : ""
-        return "\(prefix)\(name) - Notepad++"
+        return "\(prefix)\(name) - \(appDisplayName)"
     }
 
     var encodingNames: [String] { cfg.encodingNames() }
@@ -243,9 +250,10 @@ final class AppModel: NSObject, ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 3.0, execute: work)
     }
 
-    func presentError(_ text: String, title: String = "Notepad++") {
+    func presentError(_ text: String, title: String? = nil) {
+        let resolvedTitle = title ?? appDisplayName
         let alert = NSAlert()
-        alert.messageText = title
+        alert.messageText = resolvedTitle
         alert.informativeText = text
         alert.alertStyle = .warning
         alert.addButton(withTitle: "OK")

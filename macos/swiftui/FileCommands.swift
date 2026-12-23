@@ -6,7 +6,7 @@ struct FileCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
-            Button("About Notepad++") { model.showAboutAction() }
+            Button("About \(model.appDisplayName)") { model.showAboutAction() }
         }
         CommandGroup(replacing: .appSettings) {
             Button("Preferences...") { model.openPreferences(section: 0) }

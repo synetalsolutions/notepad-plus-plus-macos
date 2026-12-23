@@ -115,7 +115,8 @@ private let gOpenFile: @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<C
 }
 
 private let gHostVersionString: UnsafePointer<CChar> = {
-    let dup = strdup("Notepad++ for macOS (SwiftUI + Scintilla/Lexilla)")!
+    let hostName = (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String) ?? "Notepad++"
+    let dup = strdup("\(hostName) for macOS (SwiftUI + Scintilla/Lexilla)")!
     return UnsafePointer(dup)
 }()
 
@@ -236,7 +237,7 @@ extension AppModel {
 
     func pluginInfoAction() {
         let alert = NSAlert()
-        alert.messageText = "Notepad++ for macOS - Plugins"
+        alert.messageText = "\(appDisplayName) for macOS - Plugins"
         alert.informativeText = """
         Native plugins are macOS dylibs (.dylib) placed in:
           ~/Library/Application Support/Notepad++/plugins/

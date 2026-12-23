@@ -9,7 +9,7 @@ struct NotepadApp: App {
     @StateObject private var model = AppModel.shared
 
     var body: some Scene {
-        Window("Notepad++", id: "main") {
+        Window(model.appDisplayName, id: "main") {
             MainView()
                 .environmentObject(model)
                 .onAppear {

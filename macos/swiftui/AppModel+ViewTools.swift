@@ -237,7 +237,7 @@ extension AppModel {
 
     func showAboutAction() {
         let alert = NSAlert()
-        alert.messageText = "Notepad++ for macOS (SwiftUI)"
+        alert.messageText = "\(appDisplayName) for macOS (SwiftUI)"
         alert.informativeText = """
         A native SwiftUI macOS port of Notepad++.
 
