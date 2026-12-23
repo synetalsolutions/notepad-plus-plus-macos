@@ -75,6 +75,9 @@ if [[ -d "$MAC/Resources/DocumentIcons" ]]; then
     cp "$MAC/Resources/DocumentIcons/"*.icns "$APP/Contents/Resources/"
 fi
 
+# Strip extended attributes (quarantine, Finder info) — not allowed in App Store/TestFlight builds.
+xattr -cr "$APP" 2>/dev/null || true
+
 echo "Building native plugins..."
 clang -arch "$ARCH" -mmacosx-version-min="$MINVER" -dynamiclib -O2 -I"$MAC/sdk" \
     -o "$APP/Contents/PlugIns/WordCountPlugin.dylib" "$MAC/plugins-src/WordCountPlugin.c"
